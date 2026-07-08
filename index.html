@@ -6,7 +6,7 @@
   <title>Mi Biblioteca</title>
   <style>
     :root{
-      /* ====== THEME (se sobreescribe desde Personalizar) ====== */
+      
       --pageBg: #111827;
       --frameBg: rgba(245,245,245,.92);
       --frameLine: rgba(0,0,0,.18);
@@ -24,7 +24,7 @@
       --shadow: 0 10px 30px rgba(0,0,0,.25);
       --maxW: 1100px;
 
-      /* Fondo */
+      
       --bgImg: none;
       --bgColor: #111827;
       --bgRepeat: repeat;
@@ -39,7 +39,7 @@
 
       --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
 
-      /* UI density */
+      
       --baseFont: 13px;
       --btnRadius: 10px;
       --cardRadius: 12px;
@@ -64,7 +64,7 @@
       overflow-x:hidden;
     }
 
-    /* overlay para que el contenido siempre se lea */
+    
     body::before{
       content:"";
       position:fixed;
@@ -257,7 +257,7 @@
       letter-spacing:.2px;
     }
 
-    /* ====== Tabs de categorías (con trofeos) ====== */
+    
     .tabs{
       display:flex;
       gap:10px;
@@ -314,7 +314,7 @@
     }
     .trophy .ico{ filter: saturate(1.1); }
 
-    /* ====== Cards grid ====== */
+    
     .itemsGrid{
       display:grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -419,11 +419,11 @@
       line-height:1.4;
     }
 
-    /* ====== Highlights (resaltar textos) ====== */
+    
     .hl1{ background: linear-gradient(transparent 60%, color-mix(in srgb, var(--hl1) 70%, transparent) 60%); }
     .hl2{ background: linear-gradient(transparent 60%, color-mix(in srgb, var(--hl2) 70%, transparent) 60%); }
 
-    /* ====== Modal (NO se corta) ====== */
+    
     .backdrop{
       position:fixed;
       inset:0;
@@ -481,7 +481,7 @@
     .span2{ grid-column: 1 / -1; }
     @media (max-width: 760px){ .formGrid{ grid-template-columns:1fr; } }
 
-    /* ====== Categorías reordenables ====== */
+    
     .catList{ display:flex; flex-direction:column; gap:8px; }
     .catRow{
       display:flex;
@@ -515,12 +515,12 @@
     .catName{ font-weight:1000; }
     .smallMuted{ font-size:12px; color:#4b5563; line-height:1.35; }
 
-    /* ====== Stickers (GIFs arrastrables) ====== */
+    
     #stickerLayer{
       position:fixed;
       inset:0;
       z-index:50;
-      pointer-events:none; /* por defecto NO bloquea clics */
+      pointer-events:none; 
     }
     #stickerLayer.editing{ pointer-events:auto; }
 
@@ -544,7 +544,7 @@
       border-radius: 10px;
     }
 
-    /* ✅ “Se mueve al pasar el mouse” (solo en modo editar para no tapar clicks de la UI) */
+    
     #stickerLayer.editing .sticker:hover{
       transform: translateY(-6px) rotate(-2deg) scale(1.03);
       filter: drop-shadow(0 12px 18px rgba(0,0,0,.28));
@@ -572,7 +572,6 @@
 </head>
 
 <body>
-  <!-- Layer de GIFs/stickers arrastrables -->
   <div id="stickerLayer" aria-hidden="true"></div>
 
   <div class="wrap">
@@ -609,7 +608,7 @@
               <span class="tag">Completado: <b id="statCompleted">0</b></span>
             </div>
 
-            <div class="smallMuted" id="hintDnD">Arrastrá para ordenar / Doble click para editar</div>
+            <div class="smallMuted" id="hintDnD">Arrastrar / doble click</div>
           </div>
 
           <div class="bd">
@@ -641,7 +640,7 @@
               </div>
               <div>
                 <label>Tip</label>
-                <input id="tipBox" value="Webcore: activá “Modo editar GIFs” en Personalizar" disabled>
+                <input id="tipBox" value="" disabled>
               </div>
             </div>
 
@@ -652,14 +651,14 @@
               <textarea id="globalNotes" placeholder="Notas generales..." style="min-height:120px;"></textarea>
               <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center;">
                 <button class="btn primary" id="btnSaveNotes">Guardar notas</button>
-                <div class="smallMuted">Se guardan para tu usuario.</div>
+                <div class="smallMuted"></div>
               </div>
             </div>
 
             <div class="section">
               <div class="sectionHd">
                 <div class="sectionTitle" id="listTitle">Tu lista</div>
-                <div class="smallMuted">Tabs con trofeos + orden manual por categoría.</div>
+                <div class="smallMuted">Orden manual por categoría.</div>
               </div>
 
               <div class="tabs" id="tabs"></div>
@@ -674,7 +673,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ITEM -->
   <div class="backdrop" id="backdropItem" aria-hidden="true">
     <div class="modal">
       <div class="hd">
@@ -734,7 +732,7 @@
             <label>Carátula (URL o ruta del repo)</label>
             <input id="mCoverUrl" placeholder="https://...jpg/png/webp o covers/imagen.jpg">
             <div class="smallMuted" style="margin-top:6px;">
-              Si una URL no carga, probá otra (muchas webs bloquean hotlink).
+              
             </div>
           </div>
 
@@ -752,7 +750,6 @@
     </div>
   </div>
 
-  <!-- MODAL: CUSTOMIZE -->
   <div class="backdrop" id="backdropCustom" aria-hidden="true">
     <div class="modal">
       <div class="hd">
@@ -765,12 +762,11 @@
 
       <div class="bd">
         <div class="formGrid">
-          <!-- Usuario -->
           <div class="span2">
             <label>Nombre de usuario (se puede cambiar)</label>
             <input id="sUsername" placeholder="Ej: pecsi">
             <div class="smallMuted" style="margin-top:6px;">
-              Si lo cambiás, migra tus items al nuevo nombre (para no perderlos).
+              Cambia la lista al nuevo usuario.
             </div>
           </div>
 
@@ -784,7 +780,6 @@
             <input id="sProfileUrl" placeholder="https://...jpg/png/webp">
           </div>
 
-          <!-- Fondo -->
           <div class="span2">
             <label>Fondo (URL de imagen)</label>
             <input id="sBgUrl" placeholder="https://...jpg/png/gif o background.png">
@@ -820,7 +815,7 @@
           <div>
             <label>Escala custom (%)</label>
             <input id="sBgScale" type="number" min="20" max="300" step="1" placeholder="100">
-            <div class="smallMuted" style="margin-top:6px;">Solo si Modo = Custom.</div>
+            <div class="smallMuted" style="margin-top:6px;">Solo custom.</div>
           </div>
 
           <div>
@@ -828,7 +823,6 @@
             <input id="sOverlay" type="number" min="0" max="1" step="0.05" placeholder="0.45">
           </div>
 
-          <!-- Colores globales -->
           <div>
             <label>Color de fondo (fallback)</label>
             <input id="sBgColor" placeholder="#111827">
@@ -869,7 +863,6 @@
             <input id="sHl2" placeholder="#a7f3d0">
           </div>
 
-          <!-- Layout -->
           <div>
             <label>Max width (px)</label>
             <input id="sMaxW" type="number" min="700" max="1600" step="10" placeholder="1100">
@@ -883,7 +876,7 @@
           <div>
             <label>Sombra (0 a 1)</label>
             <input id="sShadow" type="number" min="0" max="1" step="0.05" placeholder="0.25">
-            <div class="smallMuted" style="margin-top:6px;">0 = sin sombra, 1 = fuerte.</div>
+            <div class="smallMuted" style="margin-top:6px;">0 / 1</div>
           </div>
 
           <div>
@@ -917,23 +910,20 @@
             </select>
           </div>
 
-          <!-- Categorías -->
           <div class="span2">
             <label>Categorías (arrastrá para ordenar / marcá para ocultar)</label>
             <div class="catList" id="catList"></div>
             <div class="smallMuted" style="margin-top:6px;">
-              El orden y si se ven o no queda guardado.
+              
             </div>
           </div>
 
-          <!-- Stickers -->
           <div class="span2">
             <label>GIFs / Stickers (Webcore)</label>
             <div class="smallMuted" style="margin-bottom:8px;">
-              Pegá una URL (gif/png/webp) → elegí tamaño y posición inicial → “Agregar”. Después activá “Modo editar GIFs” para arrastrarlos.
+              URL, tamaño y posición inicial.
             </div>
 
-            <!-- ✅ Ahora podés elegir posición inicial al agregar -->
             <div style="display:grid; grid-template-columns: 1.4fr .55fr .55fr .55fr .7fr; gap:10px;">
               <input id="stUrl" placeholder="https://...gif">
               <input id="stSize" type="number" min="40" max="500" step="5" placeholder="120" title="Tamaño">
@@ -945,7 +935,7 @@
             <div id="stList" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
 
             <div class="smallMuted" style="margin-top:10px;">
-              Tip: en modo editar, click en un sticker = seleccionar. Tecla Delete = borrar. (Hover mueve el sticker en modo editar)
+              Click selecciona. Delete borra.
             </div>
           </div>
         </div>
@@ -962,46 +952,44 @@
   <input type="file" id="fileInput" accept="application/json" style="display:none" />
 
   <script>
-    /* ==========================================================
-       IndexedDB
-       ========================================================== */
 
-    const DB_NAME = "MiBibliotecaDB_v2";
-    const DB_VERSION = 2;
 
-    const STORE_USERS = "users";
-    const STORE_ITEMS = "items";
-    const STORE_SESSION = "session";
-    const STORE_SETTINGS = "settings";
+    const  dbNombre = "MiBibliotecaDB_v2";
+    const  db_v = 2;
 
-    const DEFAULT_OWNER = "invitado";
+    const  cajaUsers = "users";
+    const  cajaItems = "items";
+    const  cajaSesion = "session";
+    const  cajaCfg = "settings";
 
-    function openDB(){
+    const  usrBase = "invitado";
+
+    function  levantarDb(){
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        const  req = indexedDB.open(dbNombre, db_v);
 
         req.onupgradeneeded = () => {
-          const db = req.result;
+          const  db = req.result;
 
-          if(!db.objectStoreNames.contains(STORE_USERS)){
-            db.createObjectStore(STORE_USERS, { keyPath: "username" });
+          if(!db.objectStoreNames.contains(cajaUsers)){
+            db.createObjectStore(cajaUsers, { keyPath: "username" });
           }
-          if(!db.objectStoreNames.contains(STORE_ITEMS)){
-            const s = db.createObjectStore(STORE_ITEMS, { keyPath: "id" });
+          if(!db.objectStoreNames.contains(cajaItems)){
+            const  s = db.createObjectStore(cajaItems, { keyPath: "id" });
             s.createIndex("by_owner", "owner", { unique:false });
             s.createIndex("by_owner_type", ["owner","type"], { unique:false });
             s.createIndex("by_owner_type_order", ["owner","type","order"], { unique:false });
           }else{
-            const s = req.transaction.objectStore(STORE_ITEMS);
+            const  s = req.transaction.objectStore(cajaItems);
             if(!s.indexNames.contains("by_owner")) s.createIndex("by_owner","owner",{unique:false});
             if(!s.indexNames.contains("by_owner_type")) s.createIndex("by_owner_type",["owner","type"],{unique:false});
             if(!s.indexNames.contains("by_owner_type_order")) s.createIndex("by_owner_type_order",["owner","type","order"],{unique:false});
           }
-          if(!db.objectStoreNames.contains(STORE_SESSION)){
-            db.createObjectStore(STORE_SESSION, { keyPath: "key" });
+          if(!db.objectStoreNames.contains(cajaSesion)){
+            db.createObjectStore(cajaSesion, { keyPath: "key" });
           }
-          if(!db.objectStoreNames.contains(STORE_SETTINGS)){
-            db.createObjectStore(STORE_SETTINGS, { keyPath: "key" });
+          if(!db.objectStoreNames.contains(cajaCfg)){
+            db.createObjectStore(cajaCfg, { keyPath: "key" });
           }
         };
 
@@ -1010,35 +998,35 @@
       });
     }
 
-    function txGet(db, storeName, key){
+    function  leerUno(db, storeName, key){
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readonly");
-        const st = tx.objectStore(storeName);
-        const req = st.get(key);
+        const  tx = db.transaction(storeName, "readonly");
+        const  st = tx.objectStore(storeName);
+        const  req = st.get(key);
         req.onsuccess = () => resolve(req.result ?? null);
         req.onerror = () => reject(req.error);
       });
     }
 
-    function txPut(db, storeName, value){
+    function  meterUno(db, storeName, value){
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
+        const  tx = db.transaction(storeName, "readwrite");
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => reject(tx.error);
         tx.objectStore(storeName).put(value);
       });
     }
 
-    function txDelete(db, storeName, key){
+    function  sacarUno(db, storeName, key){
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
+        const  tx = db.transaction(storeName, "readwrite");
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => reject(tx.error);
         tx.objectStore(storeName).delete(key);
       });
     }
 
-    function txGetAllByIndex(db, storeName, indexName, query){
+    function  leerIndice(db, storeName, indexName, query){
       return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, "readonly");
         const st = tx.objectStore(storeName);
@@ -1049,10 +1037,10 @@
       });
     }
 
-    function txDeleteAllItemsByOwner(db, owner){
+    function  vaciarItemsDe(db, owner){
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_ITEMS, "readwrite");
-        const st = tx.objectStore(STORE_ITEMS);
+        const tx = db.transaction(cajaItems, "readwrite");
+        const st = tx.objectStore(cajaItems);
         const idx = st.index("by_owner");
         const req = idx.openCursor(IDBKeyRange.only(owner));
         req.onsuccess = () => {
@@ -1064,10 +1052,10 @@
       });
     }
 
-    function txMigrateOwner(db, oldOwner, newOwner){
+    function  pasarOwner(db, oldOwner, newOwner){
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_ITEMS, "readwrite");
-        const st = tx.objectStore(STORE_ITEMS);
+        const tx = db.transaction(cajaItems, "readwrite");
+        const st = tx.objectStore(cajaItems);
         const idx = st.index("by_owner");
 
         const req = idx.openCursor(IDBKeyRange.only(oldOwner));
@@ -1084,143 +1072,137 @@
       });
     }
 
-    /* ============================
-       UI refs
-       ============================ */
+
     const $ = (id) => document.getElementById(id);
 
-    const brandTitle = $("brandTitle");
-    const subline = $("subline");
-    const whoUser = $("whoUser");
+    const tituloTop = $("brandTitle");
+    const lineaTop = $("subline");
+    const userChip = $("whoUser");
 
-    const pfpImg = $("pfpImg");
-    const btnNew = $("btnNew");
-    const btnCustomize = $("btnCustomize");
-    const btnExport = $("btnExport");
-    const btnImport = $("btnImport");
-    const btnWipe = $("btnWipe");
+    const fotoTop = $("pfpImg");
+    const botonNuevo = $("btnNew");
+    const botonCustom = $("btnCustomize");
+    const botonExporta = $("btnExport");
+    const botonImporta = $("btnImport");
+    const botonBorraTodo = $("btnWipe");
 
-    const qEl = $("q");
-    const filterStatusEl = $("filterStatus");
-    const sortByEl = $("sortBy");
-    const sectionsEl = $("sections");
+    const cajaBuscar = $("q");
+    const estadoFiltro = $("filterStatus");
+    const ordenFiltro = $("sortBy");
+    const zonaItems = $("sections");
 
-    const statTotal = $("statTotal");
-    const statWatching = $("statWatching");
-    const statCompleted = $("statCompleted");
+    const numTotal = $("statTotal");
+    const numMirando = $("statWatching");
+    const numFinal = $("statCompleted");
 
-    const notesPanel = $("notesPanel");
-    const globalNotes = $("globalNotes");
-    const btnSaveNotes = $("btnSaveNotes");
+    const bloqueNotas = $("notesPanel");
+    const txtNotasFull = $("globalNotes");
+    const botonNotas = $("btnSaveNotes");
 
-    const tabsEl = $("tabs");
+    const cajaTabs = $("tabs");
 
-    const toast = $("toast");
-    const fileInput = $("fileInput");
+    const globito = $("toast");
+    const jsonFile = $("fileInput");
 
-    // Item modal
-    const backdropItem = $("backdropItem");
-    const itemModalTitle = $("itemModalTitle");
-    const btnItemClose = $("btnItemClose");
-    const btnItemCancel = $("btnItemCancel");
-    const btnItemSave = $("btnItemSave");
-    const btnItemDelete = $("btnItemDelete");
 
-    const mTitle = $("mTitle");
-    const mType = $("mType");
-    const mStatus = $("mStatus");
-    const mSeason = $("mSeason");
-    const mEpisode = $("mEpisode");
-    const mRating = $("mRating");
-    const mPlatform = $("mPlatform");
-    const mGenres = $("mGenres");
-    const mCoverUrl = $("mCoverUrl");
-    const mNotes = $("mNotes");
+    const fondoFicha = $("backdropItem");
+    const tituloFicha = $("itemModalTitle");
+    const cerrarFichaBtn = $("btnItemClose");
+    const cancelarFichaBtn = $("btnItemCancel");
+    const guardarFichaBtn = $("btnItemSave");
+    const eliminarFichaBtn = $("btnItemDelete");
 
-    // Customize modal
-    const backdropCustom = $("backdropCustom");
-    const btnCustomClose = $("btnCustomClose");
-    const btnCustomSave = $("btnCustomSave");
-    const btnCustomReset = $("btnCustomReset");
+    const campoTitulo = $("mTitle");
+    const campoTipo = $("mType");
+    const campoEstado = $("mStatus");
+    const campoTemp = $("mSeason");
+    const campoCap = $("mEpisode");
+    const campoPuntaje = $("mRating");
+    const campoLugar = $("mPlatform");
+    const campoTags = $("mGenres");
+    const campoTapa = $("mCoverUrl");
+    const campoNotas = $("mNotes");
 
-    const btnToggleStickerEdit = $("btnToggleStickerEdit");
 
-    const sUsername = $("sUsername");
-    const sDisplayName = $("sDisplayName");
-    const sProfileUrl = $("sProfileUrl");
+    const fondoAjustes = $("backdropCustom");
+    const cerrarAjustesBtn = $("btnCustomClose");
+    const guardarAjustesBtn = $("btnCustomSave");
+    const resetAjustesBtn = $("btnCustomReset");
 
-    const sBgUrl = $("sBgUrl");
-    const sBgMode = $("sBgMode");
-    const sBgAttach = $("sBgAttach");
-    const sBgPosX = $("sBgPosX");
-    const sBgPosY = $("sBgPosY");
-    const sBgScale = $("sBgScale");
-    const sOverlay = $("sOverlay");
+    const botModoGif = $("btnToggleStickerEdit");
 
-    const sBgColor = $("sBgColor");
-    const sFrameBg = $("sFrameBg");
-    const sFrameLine = $("sFrameLine");
-    const sText = $("sText");
-    const sMuted = $("sMuted");
-    const sAccent = $("sAccent");
-    const sHl1 = $("sHl1");
-    const sHl2 = $("sHl2");
+    const ajUser = $("sUsername");
+    const ajNombre = $("sDisplayName");
+    const ajFoto = $("sProfileUrl");
 
-    const sMaxW = $("sMaxW");
-    const sRadius = $("sRadius");
-    const sShadow = $("sShadow");
-    const sBaseFont = $("sBaseFont");
+    const ajFondo = $("sBgUrl");
+    const ajFondoModo = $("sBgMode");
+    const ajFijo = $("sBgAttach");
+    const ajX = $("sBgPosX");
+    const ajY = $("sBgPosY");
+    const ajEscala = $("sBgScale");
+    const ajOverlay = $("sOverlay");
+
+    const ajColorFondo = $("sBgColor");
+    const ajMarco = $("sFrameBg");
+    const ajLinea = $("sFrameLine");
+    const ajTexto = $("sText");
+    const ajMute = $("sMuted");
+    const ajAcento = $("sAccent");
+    const ajMarcaUno = $("sHl1");
+    const ajMarcaDos = $("sHl2");
+
+    const ajAncho = $("sMaxW");
+    const ajBorde = $("sRadius");
+    const ajSombra = $("sShadow");
+    const ajLetra = $("sBaseFont");
 
     const hBrand = $("hBrand");
     const hNotes = $("hNotes");
     const hList = $("hList");
     const hUser = $("hUser");
 
-    const sShowNotes = $("sShowNotes");
-    const catList = $("catList");
+    const ajVerNotas = $("sShowNotes");
+    const catCaja = $("catList");
 
-    // Stickers
-    const stickerLayer = $("stickerLayer");
-    const stUrl = $("stUrl");
-    const stSize = $("stSize");
-    const stX = $("stX");
-    const stY = $("stY");
-    const btnAddSticker = $("btnAddSticker");
-    const stList = $("stList");
 
-    const notesTitle = $("notesTitle");
-    const listTitle = $("listTitle");
+    const gifCapa = $("stickerLayer");
+    const gifUrl = $("stUrl");
+    const gifTam = $("stSize");
+    const gifPosX = $("stX");
+    const gifPosY = $("stY");
+    const botAgregarGif = $("btnAddSticker");
+    const gifLista = $("stList");
 
-    /* ============================
-       App state
-       ============================ */
-    let db = null;
+    const tituloNotas = $("notesTitle");
+    const tituloLista = $("listTitle");
 
-    let settings = null;
-    let owner = DEFAULT_OWNER;
 
-    let items = [];
-    let editingId = null;
+    let  db = null;
 
-    let activeTab = "all";
-    let stickerEditMode = false;
-    let selectedStickerId = null;
+    let  settings = null;
+    let  owner = usrBase;
 
-    /* ============================
-       Helpers
-       ============================ */
-    function showToast(msg){
-      toast.textContent = msg;
-      toast.style.display = "block";
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.style.display = "none", 3200);
+    let  items = [];
+    let  idEnEdicion = null;
+
+    let  tabElegido = "all";
+    let  modoMoverGif = false;
+    let  gifElegido = null;
+
+
+    function  tirarAviso(msg){
+      globito.textContent = msg;
+      globito.style.display = "block";
+      clearTimeout(tirarAviso._t);
+      tirarAviso._t = setTimeout(() => globito.style.display = "none", 3200);
     }
 
-    function uid(){
+    function  armarId(){
       return (crypto?.randomUUID?.() ?? ("id-" + Math.random().toString(16).slice(2) + Date.now().toString(16)));
     }
 
-    function escapeHtml(str){
+    function safeTxt(str){
       return String(str)
         .replaceAll("&","&amp;")
         .replaceAll("<","&lt;")
@@ -1229,7 +1211,7 @@
         .replaceAll("'","&#039;");
     }
 
-    function parseGenres(text){
+    function separarTags(text){
       return String(text || "")
         .split(",")
         .map(s => s.trim())
@@ -1237,24 +1219,24 @@
         .slice(0, 30);
     }
 
-    function numOrNull(v){
+    function numSiHay(v){
       const s = String(v ?? "").trim();
       if(!s) return null;
       const n = Number(s);
       return Number.isFinite(n) ? n : null;
     }
 
-    function clamp01(n){
+    function limitar01(n){
       const x = Number(n);
       if(!Number.isFinite(x)) return 0.45;
       return Math.max(0, Math.min(1, x));
     }
 
-    function cssEscapeUrl(u){
+    function urlCss(u){
       return String(u).replaceAll('"','%22');
     }
 
-    function placeholderCover(title){
+    function tapaFallback(title){
       const t = encodeURIComponent(String(title || "Sin título").slice(0,18));
       return `data:image/svg+xml;charset=utf-8,` + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" width="600" height="900">
@@ -1271,25 +1253,25 @@
       `);
     }
 
-    function statusLabel(s){
+    function nombreEstado(s){
       if(s === "planned") return "Por ver";
       if(s === "watching") return "Viendo";
       if(s === "completed") return "Completado";
       return "Abandonado";
     }
 
-    function typeLabel(t){
+    function nombreTipo(t){
       if(t === "anime") return "Anime";
       if(t === "serie") return "Serie";
       if(t === "pelicula") return "Película";
       return "Juego";
     }
 
-    function typeKeyListDefault(){
+    function tiposBase(){
       return ["pelicula","serie","anime","juego"];
     }
 
-    function typeTitleMap(){
+    function nombresTipo(){
       return {
         pelicula: "Películas",
         serie: "Series",
@@ -1298,17 +1280,15 @@
       };
     }
 
-    function settingsKey(){ return `settings:global`; }
+    function keyAjustes(){ return `settings:global`; }
 
-    /* ============================
-       Settings load/save
-       ============================ */
-    async function loadSettings(){
-      const row = await txGet(db, STORE_SETTINGS, settingsKey());
+
+    async function traerAjustes(){
+      const row = await leerUno(db, cajaCfg, keyAjustes());
       if(row?.value) return row.value;
 
       const def = {
-        username: DEFAULT_OWNER,
+        username: usrBase,
         displayName: "Mi Biblioteca",
         profileUrl: "",
 
@@ -1337,51 +1317,51 @@
         highlights: { brand:false, notes:true, list:true, user:true },
 
         showNotes: true,
-        categoryOrder: typeKeyListDefault(),
+        categoryOrder: tiposBase(),
         hiddenCategories: [],
         notes: "",
 
-        stickers: [] // {id,url,x,y,size,z,locked}
+        stickers: []
       };
 
-      await txPut(db, STORE_SETTINGS, { key: settingsKey(), value: def });
+      await meterUno(db, cajaCfg, { key: keyAjustes(), value: def });
       return def;
     }
 
-    async function saveSettings(){
-      await txPut(db, STORE_SETTINGS, { key: settingsKey(), value: settings });
+    async function guardarAjustes(){
+      await meterUno(db, cajaCfg, { key: keyAjustes(), value: settings });
     }
 
-    function applySettings(){
-      owner = (settings.username || DEFAULT_OWNER).trim() || DEFAULT_OWNER;
+    function aplicarAjustes(){
+      owner = (settings.username || usrBase).trim() || usrBase;
 
-      brandTitle.textContent = settings.displayName || "Mi Biblioteca";
-      subline.textContent = `Usuario: ${owner}`;
-      whoUser.textContent = owner;
+      tituloTop.textContent = settings.displayName || "Mi Biblioteca";
+      lineaTop.textContent = `Usuario: ${owner}`;
+      userChip.textContent = owner;
 
-      brandTitle.classList.toggle("hl1", !!settings.highlights?.brand);
-      notesTitle.classList.toggle("hl1", !!settings.highlights?.notes);
-      listTitle.classList.toggle("hl2", !!settings.highlights?.list);
-      whoUser.parentElement?.classList?.toggle?.("hl2", !!settings.highlights?.user);
+      tituloTop.classList.toggle("hl1", !!settings.highlights?.brand);
+      tituloNotas.classList.toggle("hl1", !!settings.highlights?.notes);
+      tituloLista.classList.toggle("hl2", !!settings.highlights?.list);
+      userChip.parentElement?.classList?.toggle?.("hl2", !!settings.highlights?.user);
 
       const url = (settings.profileUrl || "").trim();
       if(url){
-        pfpImg.src = url;
-        pfpImg.style.display = "block";
+        fotoTop.src = url;
+        fotoTop.style.display = "block";
       }else{
-        pfpImg.style.display = "none";
-        pfpImg.removeAttribute("src");
+        fotoTop.style.display = "none";
+        fotoTop.removeAttribute("src");
       }
-      pfpImg.onerror = () => {
-        pfpImg.style.display = "none";
-        pfpImg.removeAttribute("src");
+      fotoTop.onerror = () => {
+        fotoTop.style.display = "none";
+        fotoTop.removeAttribute("src");
       };
 
       document.documentElement.style.setProperty("--bgColor", settings.bgColor || "#111827");
-      document.documentElement.style.setProperty("--overlayA", String(clamp01(settings.overlay)));
+      document.documentElement.style.setProperty("--overlayA", String(limitar01(settings.overlay)));
 
       const bgUrl = (settings.bgUrl || "").trim();
-      document.documentElement.style.setProperty("--bgImg", bgUrl ? `url("${cssEscapeUrl(bgUrl)}")` : "none");
+      document.documentElement.style.setProperty("--bgImg", bgUrl ? `url("${urlCss(bgUrl)}")` : "none");
 
       let bgRepeat = "repeat";
       let bgSize = "auto";
@@ -1422,25 +1402,23 @@
       document.documentElement.style.setProperty("--radius", `${Number(settings.radius) || 12}px`);
       document.documentElement.style.setProperty("--baseFont", `${Number(settings.baseFont) || 13}px`);
 
-      const sp = clamp01(settings.shadowPower);
+      const sp = limitar01(settings.shadowPower);
       document.documentElement.style.setProperty("--shadow", `0 10px 30px rgba(0,0,0,${0.12 + sp*0.38})`);
 
-      notesPanel.style.display = settings.showNotes ? "block" : "none";
-      globalNotes.value = settings.notes || "";
+      bloqueNotas.style.display = settings.showNotes ? "block" : "none";
+      txtNotasFull.value = settings.notes || "";
 
-      renderStickers();
-      setStickerEditMode(!!stickerEditMode);
+      dibujarGifs();
+      modoGifs(!!modoMoverGif);
     }
 
-    /* ============================
-       Items
-       ============================ */
-    async function loadItemsForOwner(ownerName){
-      return await txGetAllByIndex(db, STORE_ITEMS, "by_owner", ownerName);
+
+    async function traerItems(ownerName){
+      return await leerIndice(db, cajaItems, "by_owner", ownerName);
     }
 
-    async function getNextOrder(ownerName, type){
-      const list = await txGetAllByIndex(db, STORE_ITEMS, "by_owner_type", [ownerName, type]);
+    async function siguienteOrden(ownerName, type){
+      const list = await leerIndice(db, cajaItems, "by_owner_type", [ownerName, type]);
       let max = 0;
       for(const it of list){
         const o = (typeof it.order === "number") ? it.order : 0;
@@ -1449,17 +1427,17 @@
       return max + 10;
     }
 
-    async function saveItem(ownerName, item){
+    async function guardarEntrada(ownerName, item){
       const now = Date.now();
       const type = ["anime","serie","pelicula","juego"].includes(item.type) ? item.type : "pelicula";
 
       let order = item.order;
       if(typeof order !== "number"){
-        order = await getNextOrder(ownerName, type);
+        order = await siguienteOrden(ownerName, type);
       }
 
       const normalized = {
-        id: item.id || uid(),
+        id: item.id || armarId(),
         owner: ownerName,
         title: String(item.title || "").trim(),
         type,
@@ -1476,162 +1454,156 @@
         updatedAt: now
       };
 
-      await txPut(db, STORE_ITEMS, normalized);
+      await meterUno(db, cajaItems, normalized);
       return normalized;
     }
 
-    async function deleteItemById(id){
-      await txDelete(db, STORE_ITEMS, id);
+    async function borrarEntrada(id){
+      await sacarUno(db, cajaItems, id);
     }
 
-    /* ============================
-       Notes
-       ============================ */
-    btnSaveNotes.addEventListener("click", async () => {
-      settings.notes = globalNotes.value;
-      await saveSettings();
-      applySettings();
-      showToast("Notas guardadas");
+
+    botonNotas.addEventListener("click", async () => {
+      settings.notes = txtNotasFull.value;
+      await guardarAjustes();
+      aplicarAjustes();
+      tirarAviso("Notas guardadas");
     });
 
-    /* ============================
-       Item modal
-       ============================ */
-    function openItemModalNew(){
-      editingId = null;
-      itemModalTitle.textContent = "Nuevo";
-      btnItemDelete.style.display = "none";
 
-      mTitle.value = "";
-      mType.value = "pelicula";
-      mStatus.value = "planned";
-      mSeason.value = "";
-      mEpisode.value = "";
-      mRating.value = "";
-      mPlatform.value = "";
-      mGenres.value = "";
-      mCoverUrl.value = "";
-      mNotes.value = "";
+    function abrirEntradaNueva(){
+      idEnEdicion = null;
+      tituloFicha.textContent = "Nuevo";
+      eliminarFichaBtn.style.display = "none";
 
-      backdropItem.style.display = "flex";
-      backdropItem.setAttribute("aria-hidden","false");
-      mTitle.focus();
+      campoTitulo.value = "";
+      campoTipo.value = "pelicula";
+      campoEstado.value = "planned";
+      campoTemp.value = "";
+      campoCap.value = "";
+      campoPuntaje.value = "";
+      campoLugar.value = "";
+      campoTags.value = "";
+      campoTapa.value = "";
+      campoNotas.value = "";
+
+      fondoFicha.style.display = "flex";
+      fondoFicha.setAttribute("aria-hidden","false");
+      campoTitulo.focus();
     }
 
-    function openItemModalEdit(id){
+    function abrirEntradaEdit(id){
       const it = items.find(x => x.id === id);
       if(!it) return;
 
-      editingId = id;
-      itemModalTitle.textContent = "Editar";
-      btnItemDelete.style.display = "inline-flex";
+      idEnEdicion = id;
+      tituloFicha.textContent = "Editar";
+      eliminarFichaBtn.style.display = "inline-flex";
 
-      mTitle.value = it.title || "";
-      mType.value = it.type || "pelicula";
-      mStatus.value = it.status || "planned";
-      mSeason.value = it.season != null ? String(it.season) : "";
-      mEpisode.value = it.episode != null ? String(it.episode) : "";
-      mRating.value = it.rating != null ? String(it.rating) : "";
-      mPlatform.value = it.platform || "";
-      mGenres.value = (it.genres || []).join(", ");
-      mCoverUrl.value = it.cover || "";
-      mNotes.value = it.notes || "";
+      campoTitulo.value = it.title || "";
+      campoTipo.value = it.type || "pelicula";
+      campoEstado.value = it.status || "planned";
+      campoTemp.value = it.season != null ? String(it.season) : "";
+      campoCap.value = it.episode != null ? String(it.episode) : "";
+      campoPuntaje.value = it.rating != null ? String(it.rating) : "";
+      campoLugar.value = it.platform || "";
+      campoTags.value = (it.genres || []).join(", ");
+      campoTapa.value = it.cover || "";
+      campoNotas.value = it.notes || "";
 
-      backdropItem.style.display = "flex";
-      backdropItem.setAttribute("aria-hidden","false");
-      mTitle.focus();
+      fondoFicha.style.display = "flex";
+      fondoFicha.setAttribute("aria-hidden","false");
+      campoTitulo.focus();
     }
 
-    function closeItemModal(){
-      backdropItem.style.display = "none";
-      backdropItem.setAttribute("aria-hidden","true");
-      editingId = null;
+    function cerrarEntrada(){
+      fondoFicha.style.display = "none";
+      fondoFicha.setAttribute("aria-hidden","true");
+      idEnEdicion = null;
     }
 
-    btnNew.addEventListener("click", openItemModalNew);
-    btnItemClose.addEventListener("click", closeItemModal);
-    btnItemCancel.addEventListener("click", closeItemModal);
+    botonNuevo.addEventListener("click", abrirEntradaNueva);
+    cerrarFichaBtn.addEventListener("click", cerrarEntrada);
+    cancelarFichaBtn.addEventListener("click", cerrarEntrada);
 
-    backdropItem.addEventListener("click", (e) => {
-      if(e.target === backdropItem) closeItemModal();
+    fondoFicha.addEventListener("click", (e) => {
+      if(e.target === fondoFicha) cerrarEntrada();
     });
 
     window.addEventListener("keydown", (e) => {
       if(e.key === "Escape"){
-        if(backdropItem.style.display === "flex") closeItemModal();
-        if(backdropCustom.style.display === "flex") closeCustomModal();
+        if(fondoFicha.style.display === "flex") cerrarEntrada();
+        if(fondoAjustes.style.display === "flex") cerrarAjustes();
       }
 
       if(e.key === "Delete" || e.key === "Backspace"){
-        if(backdropCustom.style.display === "flex") return;
-        if(stickerEditMode && selectedStickerId){
-          removeSticker(selectedStickerId);
+        if(fondoAjustes.style.display === "flex") return;
+        if(modoMoverGif && gifElegido){
+          sacarGif(gifElegido);
         }
       }
     });
 
-    btnItemSave.addEventListener("click", async () => {
-      const title = mTitle.value.trim();
+    guardarFichaBtn.addEventListener("click", async () => {
+      const title = campoTitulo.value.trim();
       if(!title){
         alert("El título es obligatorio.");
-        mTitle.focus();
+        campoTitulo.focus();
         return;
       }
 
-      const base = editingId ? (items.find(x => x.id === editingId) || {}) : {};
+      const base = idEnEdicion ? (items.find(x => x.id === idEnEdicion) || {}) : {};
       const data = {
-        id: editingId || null,
+        id: idEnEdicion || null,
         title,
-        type: mType.value,
-        status: mStatus.value,
-        season: numOrNull(mSeason.value),
-        episode: numOrNull(mEpisode.value),
-        rating: numOrNull(mRating.value),
-        platform: mPlatform.value.trim(),
-        genres: parseGenres(mGenres.value),
-        cover: mCoverUrl.value.trim(),
-        notes: mNotes.value.trim(),
+        type: campoTipo.value,
+        status: campoEstado.value,
+        season: numSiHay(campoTemp.value),
+        episode: numSiHay(campoCap.value),
+        rating: numSiHay(campoPuntaje.value),
+        platform: campoLugar.value.trim(),
+        genres: separarTags(campoTags.value),
+        cover: campoTapa.value.trim(),
+        notes: campoNotas.value.trim(),
         order: base.order,
         createdAt: base.createdAt ?? Date.now()
       };
 
-      const saved = await saveItem(owner, data);
+      const saved = await guardarEntrada(owner, data);
 
-      if(editingId){
-        const idx = items.findIndex(x => x.id === editingId);
+      if(idEnEdicion){
+        const idx = items.findIndex(x => x.id === idEnEdicion);
         if(idx !== -1) items[idx] = saved;
       }else{
         items.push(saved);
       }
 
-      closeItemModal();
-      render();
-      showToast("Guardado");
+      cerrarEntrada();
+      dibujarTodo();
+      tirarAviso("Guardado");
     });
 
-    btnItemDelete.addEventListener("click", async () => {
-      if(!editingId) return;
-      const it = items.find(x => x.id === editingId);
+    eliminarFichaBtn.addEventListener("click", async () => {
+      if(!idEnEdicion) return;
+      const it = items.find(x => x.id === idEnEdicion);
       if(!it) return;
 
       const ok = confirm(`¿Eliminar "${it.title}"?`);
       if(!ok) return;
 
-      await deleteItemById(editingId);
-      items = items.filter(x => x.id !== editingId);
-      closeItemModal();
-      render();
-      showToast("Eliminado");
+      await borrarEntrada(idEnEdicion);
+      items = items.filter(x => x.id !== idEnEdicion);
+      cerrarEntrada();
+      dibujarTodo();
+      tirarAviso("Eliminado");
     });
 
-    /* ============================
-       Customize modal
-       ============================ */
-    function buildCategoryListUI(){
-      catList.innerHTML = "";
 
-      const titles = typeTitleMap();
-      const order = Array.isArray(settings.categoryOrder) ? settings.categoryOrder.slice() : typeKeyListDefault();
+    function armarCats(){
+      catCaja.innerHTML = "";
+
+      const titles = nombresTipo();
+      const order = Array.isArray(settings.categoryOrder) ? settings.categoryOrder.slice() : tiposBase();
       const hidden = new Set(settings.hiddenCategories || []);
 
       for(const key of order){
@@ -1680,7 +1652,7 @@
           arr.splice(fromIdx, 1);
           arr.splice(toIdx, 0, fromKey);
           settings.categoryOrder = arr;
-          buildCategoryListUI();
+          armarCats();
         });
 
         row.querySelector('[data-hide]').addEventListener("change", (ev) => {
@@ -1690,119 +1662,119 @@
           settings.hiddenCategories = Array.from(set);
         });
 
-        catList.appendChild(row);
+        catCaja.appendChild(row);
       }
     }
 
-    function openCustomModal(){
-      sUsername.value = settings.username || DEFAULT_OWNER;
-      sDisplayName.value = settings.displayName || "Mi Biblioteca";
-      sProfileUrl.value = settings.profileUrl || "";
+    function abrirAjustes(){
+      ajUser.value = settings.username || usrBase;
+      ajNombre.value = settings.displayName || "Mi Biblioteca";
+      ajFoto.value = settings.profileUrl || "";
 
-      sBgUrl.value = settings.bgUrl || "";
-      sBgMode.value = settings.bgMode || "tile";
-      sBgAttach.value = settings.bgAttach || "scroll";
-      sBgPosX.value = String(Number(settings.bgPosX) || 0);
-      sBgPosY.value = String(Number(settings.bgPosY) || 0);
-      sBgScale.value = String(Number(settings.bgScale) || 100);
-      sOverlay.value = String(clamp01(settings.overlay));
+      ajFondo.value = settings.bgUrl || "";
+      ajFondoModo.value = settings.bgMode || "tile";
+      ajFijo.value = settings.bgAttach || "scroll";
+      ajX.value = String(Number(settings.bgPosX) || 0);
+      ajY.value = String(Number(settings.bgPosY) || 0);
+      ajEscala.value = String(Number(settings.bgScale) || 100);
+      ajOverlay.value = String(limitar01(settings.overlay));
 
-      sBgColor.value = settings.bgColor || "#111827";
-      sFrameBg.value = settings.frameBg || "rgba(245,245,245,.92)";
-      sFrameLine.value = settings.frameLine || "rgba(0,0,0,.18)";
-      sText.value = settings.text || "#111827";
-      sMuted.value = settings.muted || "#4b5563";
-      sAccent.value = settings.accent || "#2563eb";
-      sHl1.value = settings.hl1 || "#ffd54a";
-      sHl2.value = settings.hl2 || "#a7f3d0";
+      ajColorFondo.value = settings.bgColor || "#111827";
+      ajMarco.value = settings.frameBg || "rgba(245,245,245,.92)";
+      ajLinea.value = settings.frameLine || "rgba(0,0,0,.18)";
+      ajTexto.value = settings.text || "#111827";
+      ajMute.value = settings.muted || "#4b5563";
+      ajAcento.value = settings.accent || "#2563eb";
+      ajMarcaUno.value = settings.hl1 || "#ffd54a";
+      ajMarcaDos.value = settings.hl2 || "#a7f3d0";
 
-      sMaxW.value = String(Number(settings.maxW) || 1100);
-      sRadius.value = String(Number(settings.radius) || 12);
-      sShadow.value = String(clamp01(settings.shadowPower));
-      sBaseFont.value = String(Number(settings.baseFont) || 13);
+      ajAncho.value = String(Number(settings.maxW) || 1100);
+      ajBorde.value = String(Number(settings.radius) || 12);
+      ajSombra.value = String(limitar01(settings.shadowPower));
+      ajLetra.value = String(Number(settings.baseFont) || 13);
 
       hBrand.checked = !!settings.highlights?.brand;
       hNotes.checked = !!settings.highlights?.notes;
       hList.checked = !!settings.highlights?.list;
       hUser.checked = !!settings.highlights?.user;
 
-      sShowNotes.value = settings.showNotes ? "yes" : "no";
+      ajVerNotas.value = settings.showNotes ? "yes" : "no";
 
       if(!Array.isArray(settings.categoryOrder) || settings.categoryOrder.length === 0){
-        settings.categoryOrder = typeKeyListDefault();
+        settings.categoryOrder = tiposBase();
       }
 
-      buildCategoryListUI();
-      renderStickerListUI();
+      armarCats();
+      dibujarListaGifs();
 
-      // defaults para agregar sticker
-      if(!stSize.value) stSize.value = "";
-      if(!stX.value) stX.value = "60";
-      if(!stY.value) stY.value = "60";
 
-      backdropCustom.style.display = "flex";
-      backdropCustom.setAttribute("aria-hidden","false");
+      if(!gifTam.value) gifTam.value = "";
+      if(!gifPosX.value) gifPosX.value = "60";
+      if(!gifPosY.value) gifPosY.value = "60";
+
+      fondoAjustes.style.display = "flex";
+      fondoAjustes.setAttribute("aria-hidden","false");
     }
 
-    function closeCustomModal(){
-      backdropCustom.style.display = "none";
-      backdropCustom.setAttribute("aria-hidden","true");
+    function cerrarAjustes(){
+      fondoAjustes.style.display = "none";
+      fondoAjustes.setAttribute("aria-hidden","true");
     }
 
-    btnCustomize.addEventListener("click", openCustomModal);
-    btnCustomClose.addEventListener("click", closeCustomModal);
-    backdropCustom.addEventListener("click", (e) => {
-      if(e.target === backdropCustom) closeCustomModal();
+    botonCustom.addEventListener("click", abrirAjustes);
+    cerrarAjustesBtn.addEventListener("click", cerrarAjustes);
+    fondoAjustes.addEventListener("click", (e) => {
+      if(e.target === fondoAjustes) cerrarAjustes();
     });
 
-    btnCustomReset.addEventListener("click", async () => {
+    resetAjustesBtn.addEventListener("click", async () => {
       const ok = confirm("¿Resetear personalización? (no borra tus items)");
       if(!ok) return;
 
-      const keepUser = settings.username || DEFAULT_OWNER;
+      const keepUser = settings.username || usrBase;
       const keepNotes = settings.notes || "";
       const keepStickers = settings.stickers || [];
 
-      settings = await loadSettings();
+      settings = await traerAjustes();
       settings.username = keepUser;
       settings.notes = keepNotes;
       settings.stickers = keepStickers;
 
-      await saveSettings();
-      applySettings();
-      render();
-      openCustomModal();
-      showToast("Reseteado");
+      await guardarAjustes();
+      aplicarAjustes();
+      dibujarTodo();
+      abrirAjustes();
+      tirarAviso("Reseteado");
     });
 
-    btnCustomSave.addEventListener("click", async () => {
+    guardarAjustesBtn.addEventListener("click", async () => {
       const oldOwner = owner;
 
-      settings.username = (sUsername.value.trim() || DEFAULT_OWNER);
-      settings.displayName = sDisplayName.value.trim() || "Mi Biblioteca";
-      settings.profileUrl = sProfileUrl.value.trim();
+      settings.username = (ajUser.value.trim() || usrBase);
+      settings.displayName = ajNombre.value.trim() || "Mi Biblioteca";
+      settings.profileUrl = ajFoto.value.trim();
 
-      settings.bgUrl = sBgUrl.value.trim();
-      settings.bgMode = sBgMode.value;
-      settings.bgAttach = sBgAttach.value;
-      settings.bgPosX = Number(sBgPosX.value) || 0;
-      settings.bgPosY = Number(sBgPosY.value) || 0;
-      settings.bgScale = Number(sBgScale.value) || 100;
-      settings.overlay = clamp01(sOverlay.value);
+      settings.bgUrl = ajFondo.value.trim();
+      settings.bgMode = ajFondoModo.value;
+      settings.bgAttach = ajFijo.value;
+      settings.bgPosX = Number(ajX.value) || 0;
+      settings.bgPosY = Number(ajY.value) || 0;
+      settings.bgScale = Number(ajEscala.value) || 100;
+      settings.overlay = limitar01(ajOverlay.value);
 
-      settings.bgColor = sBgColor.value.trim() || "#111827";
-      settings.frameBg = sFrameBg.value.trim() || "rgba(245,245,245,.92)";
-      settings.frameLine = sFrameLine.value.trim() || "rgba(0,0,0,.18)";
-      settings.text = sText.value.trim() || "#111827";
-      settings.muted = sMuted.value.trim() || "#4b5563";
-      settings.accent = sAccent.value.trim() || "#2563eb";
-      settings.hl1 = sHl1.value.trim() || "#ffd54a";
-      settings.hl2 = sHl2.value.trim() || "#a7f3d0";
+      settings.bgColor = ajColorFondo.value.trim() || "#111827";
+      settings.frameBg = ajMarco.value.trim() || "rgba(245,245,245,.92)";
+      settings.frameLine = ajLinea.value.trim() || "rgba(0,0,0,.18)";
+      settings.text = ajTexto.value.trim() || "#111827";
+      settings.muted = ajMute.value.trim() || "#4b5563";
+      settings.accent = ajAcento.value.trim() || "#2563eb";
+      settings.hl1 = ajMarcaUno.value.trim() || "#ffd54a";
+      settings.hl2 = ajMarcaDos.value.trim() || "#a7f3d0";
 
-      settings.maxW = Number(sMaxW.value) || 1100;
-      settings.radius = Number(sRadius.value) || 12;
-      settings.shadowPower = clamp01(sShadow.value);
-      settings.baseFont = Number(sBaseFont.value) || 13;
+      settings.maxW = Number(ajAncho.value) || 1100;
+      settings.radius = Number(ajBorde.value) || 12;
+      settings.shadowPower = limitar01(ajSombra.value);
+      settings.baseFont = Number(ajLetra.value) || 13;
 
       settings.highlights = {
         brand: !!hBrand.checked,
@@ -1811,51 +1783,47 @@
         user: !!hUser.checked,
       };
 
-      settings.showNotes = (sShowNotes.value === "yes");
+      settings.showNotes = (ajVerNotas.value === "yes");
 
-      await saveSettings();
+      await guardarAjustes();
 
-      const newOwner = settings.username.trim() || DEFAULT_OWNER;
+      const newOwner = settings.username.trim() || usrBase;
       if(oldOwner !== newOwner){
-        await txMigrateOwner(db, oldOwner, newOwner);
+        await pasarOwner(db, oldOwner, newOwner);
         owner = newOwner;
-        items = await loadItemsForOwner(owner);
+        items = await traerItems(owner);
       }
 
-      applySettings();
-      render();
-      closeCustomModal();
-      showToast("Personalización guardada");
+      aplicarAjustes();
+      dibujarTodo();
+      cerrarAjustes();
+      tirarAviso("Personalización guardada");
     });
 
-    /* ============================
-       Stickers (GIFs arrastrables)
-       - ✅ Agregar con X/Y inicial
-       - ✅ Editar X/Y por sticker en la lista (se guarda al toque)
-       ============================ */
-    function setStickerEditMode(on){
-      stickerEditMode = !!on;
-      stickerLayer.classList.toggle("editing", stickerEditMode);
-      btnToggleStickerEdit.textContent = `Modo editar GIFs: ${stickerEditMode ? "ON" : "OFF"}`;
-      selectedStickerId = null;
-      stickerLayer.querySelectorAll(".sticker").forEach(el => el.classList.remove("selected"));
+
+    function modoGifs(on){
+      modoMoverGif = !!on;
+      gifCapa.classList.toggle("editing", modoMoverGif);
+      botModoGif.textContent = `Modo editar GIFs: ${modoMoverGif ? "ON" : "OFF"}`;
+      gifElegido = null;
+      gifCapa.querySelectorAll(".sticker").forEach(el => el.classList.remove("selected"));
     }
 
-    btnToggleStickerEdit.addEventListener("click", () => {
-      setStickerEditMode(!stickerEditMode);
-      showToast(stickerEditMode ? "Modo editar GIFs: ON" : "Modo editar GIFs: OFF");
+    botModoGif.addEventListener("click", () => {
+      modoGifs(!modoMoverGif);
+      tirarAviso(modoMoverGif ? "Modo editar GIFs: ON" : "Modo editar GIFs: OFF");
     });
 
-    btnAddSticker.addEventListener("click", async () => {
-      const url = stUrl.value.trim();
+    botAgregarGif.addEventListener("click", async () => {
+      const url = gifUrl.value.trim();
       if(!url) return alert("Pegá una URL de gif/png/webp.");
 
-      const size = Number(stSize.value) || 120;
-      const x = Number(stX.value);
-      const y = Number(stY.value);
+      const size = Number(gifTam.value) || 120;
+      const x = Number(gifPosX.value);
+      const y = Number(gifPosY.value);
 
       const st = {
-        id: uid(),
+        id: armarId(),
         url,
         x: Number.isFinite(x) ? x : 60,
         y: Number.isFinite(y) ? y : 60,
@@ -1867,64 +1835,64 @@
       settings.stickers = Array.isArray(settings.stickers) ? settings.stickers : [];
       settings.stickers.push(st);
 
-      await saveSettings();          // ✅ se guarda “cada gif” apenas lo agregás
-      renderStickers();
-      renderStickerListUI();
+      await guardarAjustes();
+      dibujarGifs();
+      dibujarListaGifs();
 
-      stUrl.value = "";
-      stSize.value = "";
-      showToast("Sticker agregado");
+      gifUrl.value = "";
+      gifTam.value = "";
+      tirarAviso("Sticker agregado");
     });
 
-    async function updateStickerFields(id, patch){
+    async function retocarGif(id, patch){
       const s = (settings.stickers || []).find(x => x.id === id);
       if(!s) return;
       Object.assign(s, patch);
-      await saveSettings();          // ✅ guarda “por separado” cada cambio
-      renderStickers();
-      renderStickerListUI();
+      await guardarAjustes();
+      dibujarGifs();
+      dibujarListaGifs();
     }
 
-    function removeSticker(id){
+    function sacarGif(id){
       settings.stickers = (settings.stickers || []).filter(s => s.id !== id);
-      saveSettings().then(() => {
-        renderStickers();
-        renderStickerListUI();
-        selectedStickerId = null;
-        showToast("Sticker eliminado");
+      guardarAjustes().then(() => {
+        dibujarGifs();
+        dibujarListaGifs();
+        gifElegido = null;
+        tirarAviso("Sticker eliminado");
       });
     }
 
-    function toggleLockSticker(id){
+    function candadoGif(id){
       const s = (settings.stickers || []).find(x => x.id === id);
       if(!s) return;
       s.locked = !s.locked;
-      saveSettings().then(() => {
-        renderStickers();
-        renderStickerListUI();
-        showToast(s.locked ? "Sticker bloqueado" : "Sticker desbloqueado");
+      guardarAjustes().then(() => {
+        dibujarGifs();
+        dibujarListaGifs();
+        tirarAviso(s.locked ? "Sticker bloqueado" : "Sticker desbloqueado");
       });
     }
 
-    function bringToFrontSticker(id){
+    function gifAlFrente(id){
       const s = (settings.stickers || []).find(x => x.id === id);
       if(!s) return;
       s.z = Date.now();
-      saveSettings().then(() => {
-        renderStickers();
-        renderStickerListUI();
+      guardarAjustes().then(() => {
+        dibujarGifs();
+        dibujarListaGifs();
       });
     }
 
-    function renderStickerListUI(){
-      stList.innerHTML = "";
+    function dibujarListaGifs(){
+      gifLista.innerHTML = "";
       const arr = (settings.stickers || []).slice().sort((a,b) => (b.z||0)-(a.z||0));
 
       if(!arr.length){
         const d = document.createElement("div");
         d.className = "smallMuted";
         d.textContent = "No hay stickers todavía.";
-        stList.appendChild(d);
+        gifLista.appendChild(d);
         return;
       }
 
@@ -1937,9 +1905,9 @@
 
         row.innerHTML = `
           <div style="display:flex; gap:10px; align-items:center;">
-            <img src="${escapeHtml(s.url)}" alt="st" style="width:44px; height:44px; object-fit:cover; border-radius:10px; border:1px solid rgba(0,0,0,.16);" />
+            <img src="${safeTxt(s.url)}" alt="st" style="width:44px; height:44px; object-fit:cover; border-radius:10px; border:1px solid rgba(0,0,0,.16);" />
             <div style="min-width:0;">
-              <div style="font-weight:1000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(s.url)}</div>
+              <div style="font-weight:1000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${safeTxt(s.url)}</div>
               <div class="smallMuted">z:${s.z||0} · ${s.locked ? "bloqueado" : "editable"}</div>
             </div>
           </div>
@@ -1961,31 +1929,31 @@
         const xEl = row.querySelector("[data-x]");
         const yEl = row.querySelector("[data-y]");
 
-        row.querySelector("[data-del]").addEventListener("click", () => removeSticker(s.id));
-        row.querySelector("[data-lock]").addEventListener("click", () => toggleLockSticker(s.id));
-        row.querySelector("[data-front]").addEventListener("click", () => bringToFrontSticker(s.id));
+        row.querySelector("[data-del]").addEventListener("click", () => sacarGif(s.id));
+        row.querySelector("[data-lock]").addEventListener("click", () => candadoGif(s.id));
+        row.querySelector("[data-front]").addEventListener("click", () => gifAlFrente(s.id));
 
-        // ✅ Botón para “guardar” ese sticker (por si querés cambiar varias cosas y recién ahí guardar)
+
         row.querySelector("[data-save]").addEventListener("click", async () => {
-          await updateStickerFields(s.id, {
+          await retocarGif(s.id, {
             size: Math.max(40, Math.min(500, Number(sizeEl.value) || 120)),
             x: Number(xEl.value) || 0,
             y: Number(yEl.value) || 0
           });
-          showToast("Sticker guardado");
+          tirarAviso("Sticker guardado");
         });
 
-        // ✅ también guarda si cambiás y salís del input
-        sizeEl.addEventListener("change", () => updateStickerFields(s.id, { size: Math.max(40, Math.min(500, Number(sizeEl.value) || 120)) }));
-        xEl.addEventListener("change", () => updateStickerFields(s.id, { x: Number(xEl.value) || 0 }));
-        yEl.addEventListener("change", () => updateStickerFields(s.id, { y: Number(yEl.value) || 0 }));
 
-        stList.appendChild(row);
+        sizeEl.addEventListener("change", () => retocarGif(s.id, { size: Math.max(40, Math.min(500, Number(sizeEl.value) || 120)) }));
+        xEl.addEventListener("change", () => retocarGif(s.id, { x: Number(xEl.value) || 0 }));
+        yEl.addEventListener("change", () => retocarGif(s.id, { y: Number(yEl.value) || 0 }));
+
+        gifLista.appendChild(row);
       }
     }
 
-    function renderStickers(){
-      stickerLayer.innerHTML = "";
+    function dibujarGifs(){
+      gifCapa.innerHTML = "";
 
       const arr = (settings.stickers || []).slice().sort((a,b) => (a.z||0)-(b.z||0));
       for(const s of arr){
@@ -2001,22 +1969,22 @@
         if(s.locked) img.classList.add("locked");
 
         img.addEventListener("error", () => {
-          showToast("Un sticker no cargó (URL).");
+          tirarAviso("Un sticker no cargó (URL).");
         });
 
         img.addEventListener("pointerdown", (e) => {
-          if(!stickerEditMode) return;
+          if(!modoMoverGif) return;
           const st = (settings.stickers||[]).find(x => x.id === s.id);
           if(!st || st.locked) return;
 
           e.preventDefault();
           e.stopPropagation();
 
-          selectedStickerId = s.id;
-          stickerLayer.querySelectorAll(".sticker").forEach(el => el.classList.remove("selected"));
+          gifElegido = s.id;
+          gifCapa.querySelectorAll(".sticker").forEach(el => el.classList.remove("selected"));
           img.classList.add("selected");
 
-          bringToFrontSticker(s.id);
+          gifAlFrente(s.id);
 
           const startX = e.clientX;
           const startY = e.clientY;
@@ -2044,8 +2012,8 @@
             img.removeEventListener("pointerup", onUp);
             img.removeEventListener("pointercancel", onUp);
 
-            await saveSettings();     // ✅ guarda posición al soltar
-            renderStickerListUI();
+            await guardarAjustes();
+            dibujarListaGifs();
           };
 
           img.addEventListener("pointermove", onMove);
@@ -2053,20 +2021,18 @@
           img.addEventListener("pointercancel", onUp);
         });
 
-        stickerLayer.appendChild(img);
+        gifCapa.appendChild(img);
       }
     }
 
-    stickerLayer.addEventListener("pointerdown", () => {
-      if(!stickerEditMode) return;
-      selectedStickerId = null;
-      stickerLayer.querySelectorAll(".sticker").forEach(el => el.classList.remove("selected"));
+    gifCapa.addEventListener("pointerdown", () => {
+      if(!modoMoverGif) return;
+      gifElegido = null;
+      gifCapa.querySelectorAll(".sticker").forEach(el => el.classList.remove("selected"));
     });
 
-    /* ============================
-       Tabs + trophies
-       ============================ */
-    function tabConfig(){
+
+    function tabsIniciales(){
       return [
         { key:"all", label:"Todo" },
         { key:"pelicula", label:"Películas" },
@@ -2076,7 +2042,7 @@
       ];
     }
 
-    function statsForType(typeKey){
+    function cuentasTipo(typeKey){
       const list = (typeKey === "all") ? items : items.filter(x => x.type === typeKey);
       const total = list.length;
       const completed = list.filter(x => x.status === "completed").length;
@@ -2084,13 +2050,13 @@
       return { total, completed, watching };
     }
 
-    function renderTabs(){
-      tabsEl.innerHTML = "";
+    function dibujarTabs(){
+      cajaTabs.innerHTML = "";
 
-      for(const t of tabConfig()){
-        const st = statsForType(t.key);
+      for(const t of tabsIniciales()){
+        const st = cuentasTipo(t.key);
         const btn = document.createElement("div");
-        btn.className = "tab" + (activeTab === t.key ? " active" : "");
+        btn.className = "tab" + (tabElegido === t.key ? " active" : "");
         btn.dataset.key = t.key;
 
         btn.innerHTML = `
@@ -2106,34 +2072,32 @@
         `;
 
         btn.addEventListener("click", () => {
-          activeTab = t.key;
-          render();
+          tabElegido = t.key;
+          dibujarTodo();
         });
 
-        tabsEl.appendChild(btn);
+        cajaTabs.appendChild(btn);
       }
     }
 
-    /* ============================
-       Render + Drag&Drop items
-       ============================ */
-    [qEl, filterStatusEl, sortByEl].forEach(el => {
-      el.addEventListener("input", render);
-      el.addEventListener("change", render);
+
+    [cajaBuscar, estadoFiltro, ordenFiltro].forEach(el => {
+      el.addEventListener("input", dibujarTodo);
+      el.addEventListener("change", dibujarTodo);
     });
 
-    function renderStats(){
-      statTotal.textContent = String(items.length);
-      statWatching.textContent = String(items.filter(x => x.status === "watching").length);
-      statCompleted.textContent = String(items.filter(x => x.status === "completed").length);
+    function dibujarStats(){
+      numTotal.textContent = String(items.length);
+      numMirando.textContent = String(items.filter(x => x.status === "watching").length);
+      numFinal.textContent = String(items.filter(x => x.status === "completed").length);
     }
 
-    function getFilteredItems(){
-      const q = qEl.value.trim().toLowerCase();
-      const s = filterStatusEl.value;
+    function filtrarItems(){
+      const q = cajaBuscar.value.trim().toLowerCase();
+      const s = estadoFiltro.value;
 
       return items.filter(it => {
-        if(activeTab !== "all" && it.type !== activeTab) return false;
+        if(tabElegido !== "all" && it.type !== tabElegido) return false;
         if(s && it.status !== s) return false;
         if(!q) return true;
 
@@ -2147,7 +2111,7 @@
       });
     }
 
-    function sortItems(arr, mode){
+    function ordenarItems(arr, mode){
       const a = arr.slice();
 
       if(mode === "manual"){
@@ -2179,29 +2143,29 @@
       function num(v){ return (typeof v === "number" && Number.isFinite(v)) ? v : -Infinity; }
     }
 
-    function render(){
-      renderStats();
-      renderTabs();
+    function dibujarTodo(){
+      dibujarStats();
+      dibujarTabs();
 
-      const filtered = getFilteredItems();
-      const sortMode = sortByEl.value;
+      const filtered = filtrarItems();
+      const sortMode = ordenFiltro.value;
 
-      const titles = typeTitleMap();
+      const titles = nombresTipo();
       const hidden = new Set(settings.hiddenCategories || []);
-      const orderCats = Array.isArray(settings.categoryOrder) ? settings.categoryOrder : typeKeyListDefault();
+      const orderCats = Array.isArray(settings.categoryOrder) ? settings.categoryOrder : tiposBase();
 
-      sectionsEl.innerHTML = "";
+      zonaItems.innerHTML = "";
 
       const catsToShow =
-        (activeTab === "all")
+        (tabElegido === "all")
           ? orderCats
-          : [activeTab];
+          : [tabElegido];
 
       for(const typeKey of catsToShow){
         if(typeKey !== "all" && hidden.has(typeKey)) continue;
 
         const arr = filtered.filter(x => x.type === typeKey);
-        const sorted = sortItems(arr, sortMode);
+        const sorted = ordenarItems(arr, sortMode);
 
         const sec = document.createElement("div");
         sec.className = "section";
@@ -2212,16 +2176,16 @@
           </div>
           ${sorted.length ? `<div class="itemsGrid" data-type="${typeKey}"></div>` : `<div class="empty">No hay items en esta categoría.</div>`}
         `;
-        sectionsEl.appendChild(sec);
+        zonaItems.appendChild(sec);
 
         if(sorted.length){
           const grid = sec.querySelector(`.itemsGrid[data-type="${typeKey}"]`);
           for(const it of sorted){
-            grid.appendChild(renderItemCard(it));
+            grid.appendChild(crearTarjeta(it));
           }
 
           if(sortMode === "manual"){
-            enableGridDnD(grid, typeKey);
+            activarArrastre(grid, typeKey);
           }else{
             for(const el of grid.querySelectorAll(".item")) el.draggable = false;
           }
@@ -2229,8 +2193,8 @@
       }
     }
 
-    function renderItemCard(it){
-      const cover = it.cover ? it.cover : placeholderCover(it.title);
+    function crearTarjeta(it){
+      const cover = it.cover ? it.cover : tapaFallback(it.title);
 
       const seasonEp = (it.season != null || it.episode != null)
         ? `T${it.season ?? 0} · E${it.episode ?? 0}`
@@ -2250,21 +2214,21 @@
 
       el.innerHTML = `
         <div class="cover">
-          <img src="${escapeHtml(cover)}" alt="Carátula">
+          <img src="${safeTxt(cover)}" alt="Carátula">
         </div>
-        <div class="badge">${typeLabel(it.type)}</div>
+        <div class="badge">${nombreTipo(it.type)}</div>
         <div class="content">
-          <h3 title="${escapeHtml(it.title)}">${escapeHtml(it.title)}</h3>
+          <h3 title="${safeTxt(it.title)}">${safeTxt(it.title)}</h3>
 
           <div class="meta">
-            <span class="pill ${statusClass}">${statusLabel(it.status)}</span>
-            ${seasonEp ? `<span class="pill">${escapeHtml(seasonEp)}</span>` : ``}
-            ${rating ? `<span class="pill">${escapeHtml(rating)}</span>` : ``}
-            ${plat ? `<span class="pill">${escapeHtml(plat)}</span>` : ``}
+            <span class="pill ${statusClass}">${nombreEstado(it.status)}</span>
+            ${seasonEp ? `<span class="pill">${safeTxt(seasonEp)}</span>` : ``}
+            ${rating ? `<span class="pill">${safeTxt(rating)}</span>` : ``}
+            ${plat ? `<span class="pill">${safeTxt(plat)}</span>` : ``}
           </div>
 
-          ${it.genres?.length ? `<div class="meta">${it.genres.slice(0,3).map(g => `<span class="pill">${escapeHtml(g)}</span>`).join("")}</div>` : ``}
-          ${it.notes ? `<div class="note">${escapeHtml(it.notes)}</div>` : ``}
+          ${it.genres?.length ? `<div class="meta">${it.genres.slice(0,3).map(g => `<span class="pill">${safeTxt(g)}</span>`).join("")}</div>` : ``}
+          ${it.notes ? `<div class="note">${safeTxt(it.notes)}</div>` : ``}
 
           <div class="actions">
             <button class="btn small" data-edit>Editar</button>
@@ -2274,23 +2238,23 @@
       `;
 
       const img = el.querySelector("img");
-      img.addEventListener("error", () => { img.src = placeholderCover(it.title); });
+      img.addEventListener("error", () => { img.src = tapaFallback(it.title); });
 
-      el.addEventListener("dblclick", () => openItemModalEdit(it.id));
-      el.querySelector("[data-edit]").addEventListener("click", () => openItemModalEdit(it.id));
+      el.addEventListener("dblclick", () => abrirEntradaEdit(it.id));
+      el.querySelector("[data-edit]").addEventListener("click", () => abrirEntradaEdit(it.id));
       el.querySelector("[data-del]").addEventListener("click", async () => {
         const ok = confirm(`¿Eliminar "${it.title}"?`);
         if(!ok) return;
-        await deleteItemById(it.id);
+        await borrarEntrada(it.id);
         items = items.filter(x => x.id !== it.id);
-        render();
-        showToast("Eliminado");
+        dibujarTodo();
+        tirarAviso("Eliminado");
       });
 
       return el;
     }
 
-    function enableGridDnD(grid, typeKey){
+    function activarArrastre(grid, typeKey){
       let draggedId = null;
 
       grid.querySelectorAll(".item").forEach(card => {
@@ -2318,14 +2282,14 @@
           const toId = card.dataset.id;
           if(!fromId || !toId || fromId === toId) return;
 
-          await reorderWithinType(typeKey, fromId, toId);
-          render();
-          showToast("Orden actualizado");
+          await reordenarTipo(typeKey, fromId, toId);
+          dibujarTodo();
+          tirarAviso("Orden actualizado");
         });
       });
     }
 
-    async function reorderWithinType(typeKey, fromId, toId){
+    async function reordenarTipo(typeKey, fromId, toId){
       const list = items
         .filter(x => x.type === typeKey)
         .slice()
@@ -2342,17 +2306,15 @@
       for(const it of list){
         it.order = ord;
         ord += 10;
-        await txPut(db, STORE_ITEMS, it);
+        await meterUno(db, cajaItems, it);
       }
 
       const map = new Map(list.map(x => [x.id, x.order]));
       items = items.map(x => map.has(x.id) ? { ...x, order: map.get(x.id) } : x);
     }
 
-    /* ============================
-       Export / Import
-       ============================ */
-    btnExport.addEventListener("click", () => {
+
+    botonExporta.addEventListener("click", () => {
       const payload = {
         exportedAt: new Date().toISOString(),
         owner,
@@ -2370,9 +2332,9 @@
       URL.revokeObjectURL(url);
     });
 
-    btnImport.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", () => {
-      const file = fileInput.files?.[0];
+    botonImporta.addEventListener("click", () => jsonFile.click());
+    jsonFile.addEventListener("change", () => {
+      const file = jsonFile.files?.[0];
       if(!file) return;
 
       const r = new FileReader();
@@ -2384,81 +2346,77 @@
 
           if(incomingSettings && typeof incomingSettings === "object"){
             settings = { ...settings, ...incomingSettings };
-            await saveSettings();
-            applySettings();
+            await guardarAjustes();
+            aplicarAjustes();
           }
 
           if(!Array.isArray(incomingItems)) throw new Error("Formato items inválido");
 
           const merge = confirm("¿Fusionar con lo actual? (Aceptar = fusiona / Cancelar = reemplaza)");
           if(!merge){
-            await txDeleteAllItemsByOwner(db, owner);
+            await vaciarItemsDe(db, owner);
             items = [];
           }
 
           for(const it of incomingItems){
             if(!it || !it.title) continue;
             const cleaned = {
-              id: it.id || uid(),
+              id: it.id || armarId(),
               title: String(it.title).trim(),
               type: ["anime","serie","pelicula","juego"].includes(it.type) ? it.type : "pelicula",
               status: ["planned","watching","completed","dropped"].includes(it.status) ? it.status : "planned",
-              season: (typeof it.season === "number") ? it.season : numOrNull(it.season),
-              episode:(typeof it.episode === "number") ? it.episode : numOrNull(it.episode),
-              rating: (typeof it.rating === "number") ? it.rating : numOrNull(it.rating),
+              season: (typeof it.season === "number") ? it.season : numSiHay(it.season),
+              episode:(typeof it.episode === "number") ? it.episode : numSiHay(it.episode),
+              rating: (typeof it.rating === "number") ? it.rating : numSiHay(it.rating),
               platform: String(it.platform || "").trim(),
-              genres: Array.isArray(it.genres) ? it.genres.map(g => String(g).trim()).filter(Boolean) : parseGenres(it.genres),
+              genres: Array.isArray(it.genres) ? it.genres.map(g => String(g).trim()).filter(Boolean) : separarTags(it.genres),
               cover: String(it.cover || "").trim(),
               notes: String(it.notes || "").trim(),
               order: (typeof it.order === "number") ? it.order : undefined,
               createdAt: (typeof it.createdAt === "number") ? it.createdAt : Date.now()
             };
 
-            const saved = await saveItem(owner, cleaned);
+            const saved = await guardarEntrada(owner, cleaned);
             const idx = items.findIndex(x => x.id === saved.id);
             if(idx === -1) items.push(saved);
             else items[idx] = saved;
           }
 
-          render();
-          showToast("Importado");
+          dibujarTodo();
+          tirarAviso("Importado");
         }catch(e){
           alert("No pude importar ese archivo.");
           console.error(e);
         }finally{
-          fileInput.value = "";
+          jsonFile.value = "";
         }
       };
       r.readAsText(file);
     });
 
-    /* ============================
-       Borrar todo (de este owner)
-       ============================ */
-    btnWipe.addEventListener("click", async () => {
+
+    botonBorraTodo.addEventListener("click", async () => {
       const ok = confirm("¿Borrar TODOS tus items? (no borra la personalización)");
       if(!ok) return;
-      await txDeleteAllItemsByOwner(db, owner);
+      await vaciarItemsDe(db, owner);
       items = [];
-      render();
-      showToast("Borrado");
+      dibujarTodo();
+      tirarAviso("Borrado");
     });
 
-    /* ============================
-       Boot
-       ============================ */
-    (async function boot(){
-      db = await openDB();
 
-      settings = await loadSettings();
-      applySettings();
+    (async function arrancar(){
+      db = await levantarDb();
 
-      items = await loadItemsForOwner(owner);
-      activeTab = "all";
+      settings = await traerAjustes();
+      aplicarAjustes();
 
-      render();
-      showToast("Listo");
+      items = await traerItems(owner);
+      tabElegido = "all";
+
+      dibujarTodo();
+      tirarAviso("Listo");
     })();
-  </script>
+</script>
 </body>
 </html>
